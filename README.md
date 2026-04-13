@@ -7,7 +7,7 @@
 
 An interactive data visualization dashboard that explores the complex relationship between personal income and educational attainment across all US states from 2006 to 2019. This project demonstrates advanced multivariate visualization techniques using bivariate choropleth mapping and linked interactive views.
 
-## ✨ Features
+##  Features
 
 - **Bivariate Choropleth Map**: Simultaneously visualizes two variables (income and education) using a sophisticated 3×3 color matrix
 - **Interactive Scatter Plot**: Explore correlations with brushing and selection capabilities
@@ -16,11 +16,11 @@ An interactive data visualization dashboard that explores the complex relationsh
 - **Responsive Design**: Optimized for desktop and mobile viewing
 - **Real Data**: Uses actual US Census Bureau data for educational attainment and personal income
 
-## 🎯 Demo
+##  Demo
 
 [View Live Demo](https://your-github-username.github.io/repo-name/) *(replace with your GitHub Pages URL)*
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### Prerequisites
 - Node.js (v16 or higher)
@@ -46,13 +46,13 @@ npm run build
 npm run preview
 ```
 
-## 📊 Data Sources
+## Data Sources
 
 - **Educational Attainment**: Percentage of population with bachelor's degree or higher (US Census Bureau)
 - **Personal Income**: Average yearly personal income by state (US Census Bureau)
 - **Geographic Data**: US state boundaries (GeoJSON format)
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 - **Frontend Framework**: Vue 3 (Composition API)
 - **Build Tool**: Vite
@@ -61,7 +61,7 @@ npm run preview
 - **Styling**: Bootstrap v5.3
 - **Data Processing**: D3.js CSV parsing
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 src/
@@ -79,7 +79,7 @@ src/
     └── *.css                # Stylesheets
 ```
 
-## 🎨 Visualization Details
+##  Visualization Details
 
 ### Bivariate Color Scheme
 The choropleth map uses a 3×3 color matrix where:
@@ -93,24 +93,6 @@ The choropleth map uses a 3×3 color matrix where:
 - **Year Navigation**: Slider updates all visualizations simultaneously
 - **Hover Tooltips**: State information on scatter plot points
 
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- US Census Bureau for providing the data
-- Vue.js and D3.js communities for excellent documentation
-- Inspired by multivariate visualization research
-
-## 📈 Keywords
+##  Keywords
 
 `vue` `vue3` `d3` `d3js` `data-visualization` `choropleth` `scatter-plot` `interactive` `bivariate` `multivariate` `us-states` `education` `income` `census-data` `pinia` `vite` `bootstrap` `geospatial` `temporal-analysis` `responsive-design`
