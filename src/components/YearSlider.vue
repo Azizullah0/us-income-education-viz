@@ -1,31 +1,48 @@
 <template>
-  <div>
-    <label for="range-year" class="form-label">Year Selection</label>
-    <input 
-      id="range-year" 
-      v-model="selectedYear" 
-      type="range" 
-      class="form-range" 
-      min="2006" 
-      max="2019" 
+  <div class="year-slider d-flex align-items-center gap-3">
+    <label class="mb-0">Year</label>
+    <input
+      v-if="years.length"
+      type="range"
+      :min="0"
+      :max="years.length - 1"
+      v-model.number="selectedIndex"
+      class="form-range"
     />
-    <div class="mt-2">Selected Year: {{ selectedYear }}</div>
+    <div class="fw-bold">{{ currentYear }}</div>
   </div>
 </template>
 
 <script setup>
-import { ref, computed } from 'vue';
-import { useStore } from '@/stores/store.js'; // Adjust store path as needed
+import { computed, watch, onMounted, ref } from 'vue';
+import { useStore } from '@/stores/store.js';
 
-// Access the Pinia store
 const store = useStore();
+const years = computed(() => store.availableYears || []);
 
-// Computed property for selectedYear, linked to Pinia state
-const selectedYear = computed({
-  get: () => store.selectedYear,
-  set: (val) => store.changeSelectedYear(val),
+const selectedIndex = computed({
+  get: () => {
+    const idx = years.value.indexOf(store.selectedYear);
+    return idx >= 0 ? idx : 0;
+  },
+  set: (i) => {
+    const y = years.value[i] ?? years.value[0];
+    if (y) store.changeSelectedYear(y);
+  }
+});
+
+const currentYear = computed(() => store.selectedYear);
+
+watch(years, (ny) => {
+  if (ny.length && !store.selectedYear) store.changeSelectedYear(ny[0]);
+});
+
+onMounted(() => {
+  if (years.value.length && !store.selectedYear) store.changeSelectedYear(years.value[0]);
 });
 </script>
 
 <style scoped>
+.year-slider { gap: 10px; }
+.form-range { width: 320px; }
 </style>

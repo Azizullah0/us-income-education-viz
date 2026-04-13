@@ -1,17 +1,18 @@
 <template>
-  <div id="app">
-    <div class="container-fluid">
-      <div class="row">
-        <div class="col-md-5">
-          <YearSlider/>
-        </div>
+  <div class="container py-3">
+     <h1 class="mb-3">US: Income vs. Educational Attainment (2006–2019)</h1>
+
+    <YearSlider />
+
+   <div class="row mt-3 align-items-start">
+      <div class="col-lg-6 d-flex">
+        <div class="map-wrapper w-100">
+        <ChoroplethMap />
       </div>
-      <div class="row">
-        <div class="col-md-5">
-          <BarChart />
-        </div>
-        <div class="col-md-7">
-          <ChoroplethMap/>
+      </div>
+       <div class="col-lg-6 d-flex">
+        <div class="scatter-wrapper w-100">
+        <Scatterplot />
         </div>
       </div>
     </div>
@@ -22,19 +23,23 @@
 import { onMounted } from 'vue';
 import { useStore } from '@/stores/store.js';
 
-// Initialize store
-const store = useStore();
-
-// Import components
-import BarChart from '@/components/BarChart.vue';
 import YearSlider from '@/components/YearSlider.vue';
 import ChoroplethMap from '@/components/ChoroplethMap.vue';
+import Scatterplot from '@/components/Scatterplot.vue';
 
-// Load data when component is mounted
-onMounted(() => {
-  store.loadData();
+const store = useStore();
+
+onMounted(async () => {
+  await store.loadData();
+  if (store.availableYears && store.availableYears.length) {
+    store.changeSelectedYear(store.availableYears[0]);
+  }
 });
 </script>
 
 <style>
+.map-wrapper, .scatter-wrapper { height: 520px; }
+@media (max-width: 992px) {
+  .map-wrapper, .scatter-wrapper { height: 420px; }
+}
 </style>
